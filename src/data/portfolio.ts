@@ -47,7 +47,6 @@ export const UI_COPY = {
   },
   detail: {
     back: { en: 'Back to portfolio', pt: 'Voltar ao portf\u00f3lio' },
-    viewGithub: { en: 'View GitHub', pt: 'Ver GitHub' },
     keyWork: { en: 'key work', pt: 'principais entregas' },
     architecture: { en: 'architecture', pt: 'arquitetura' },
     stack: { en: 'stack', pt: 'stack' },
@@ -174,12 +173,11 @@ export const FEATURED_ITEMS: ProjectItem[] = [
   {
     slug: 'themelion',
     title: 'Themelion',
-    kind: { en: 'Project', pt: 'Projeto' },
+    kind: { en: 'Project · B2B SaaS + Mobile', pt: 'Projeto · SaaS B2B + Mobile' },
     role: {
       en: 'Creator, Full-Stack Engineer & Architect',
       pt: 'Criador, Engenheiro Full-Stack & Arquiteto',
     },
-    period: { en: 'B2B SaaS + Mobile', pt: 'SaaS B2B + Mobile' },
     location: { en: 'Remote', pt: 'Remoto' },
     shortDescription: {
       en: 'Multi-tenant B2B SaaS and offline-first mobile app for construction sites with AI audio daily reports and cost-optimized AWS infrastructure.',
@@ -200,7 +198,6 @@ export const FEATURED_ITEMS: ProjectItem[] = [
     image: project1Img,
     gradient:
       'linear-gradient(213.84843835296deg, rgb(254, 220, 42) 0%, rgb(221, 87, 137) 48.124%, rgb(122, 44, 158) 93.593%)',
-    githubUrl: 'https://github.com/anthonymanoel',
     overview: {
       en: 'End-to-end multi-tenant platform built for construction site teams, combining an offline-first mobile workflow with an AI reporting engine, triple-layer audit immutability, and a lean AWS production architecture.',
       pt: 'Plataforma multi-tenant constru\u00edda ponta a ponta para equipes de canteiro de obras, combinando fluxo mobile offline-first, motor de relat\u00f3rios com IA, imutabilidade em tr\u00eas camadas e arquitetura AWS enxuta.',
@@ -260,7 +257,6 @@ export const FEATURED_ITEMS: ProjectItem[] = [
     image: project2Img,
     gradient:
       'linear-gradient(146.51743099470949deg, rgb(161, 255, 139) 0%, rgb(63, 147, 255) 96.834%)',
-    githubUrl: 'https://github.com/anthonymanoel',
     overview: {
       en: 'Greenfield data engineering and BI initiative establishing a governed analytical foundation for an operation that previously had no centralized data infrastructure.',
       pt: 'Iniciativa greenfield de engenharia de dados e BI criando uma funda\u00e7\u00e3o anal\u00edtica governada e escal\u00e1vel para uma opera\u00e7\u00e3o sem infraestrutura pr\u00e9via de dados.',
@@ -318,7 +314,6 @@ export const FEATURED_ITEMS: ProjectItem[] = [
     image: project3Img,
     gradient:
       'linear-gradient(146.51743099470949deg, rgb(105, 100, 222) 2.8811%, rgb(252, 166, 233) 100%)',
-    githubUrl: 'https://github.com/anthonymanoel',
     overview: {
       en: 'Enterprise commercial analytics and workflow automation supporting Sales Directors with reliable Sell-in and Sell-out visibility backed by SAP BW HANA.',
       pt: 'Analytics comercial corporativo e automa\u00e7\u00e3o de fluxos suportando Diretores de Vendas com visibilidade confi\u00e1vel de Sell-in e Sell-out a partir do SAP BW HANA.',
@@ -380,7 +375,6 @@ export const FEATURED_ITEMS: ProjectItem[] = [
     image: project4Img,
     gradient:
       'linear-gradient(214.3328554006324deg, rgb(51, 210, 255) 5.7256%, rgb(61, 104, 222) 54.651%, rgb(152, 69, 232) 96.754%)',
-    githubUrl: 'https://github.com/anthonymanoel',
     overview: {
       en: 'Corporate data engineering and regional BI delivery across LATAM and global leadership, scaling transactional validation with Spark SQL on Databricks.',
       pt: 'Engenharia de dados corporativa e entregas de BI para lideran\u00e7a LATAM e global, escalando valida\u00e7\u00f5es transacionais com Spark SQL no Databricks.',
@@ -439,7 +433,6 @@ export const FEATURED_ITEMS: ProjectItem[] = [
     image: project5Img,
     gradient:
       'linear-gradient(146.51743099470949deg, rgb(255, 172, 198) 2.8811%, rgb(182, 224, 245) 100%)',
-    githubUrl: 'https://github.com/anthonymanoel',
     overview: {
       en: 'Systems administration and commercial data hygiene supporting ERP workflows and CRM adoption across sales and operations teams.',
       pt: 'Administra\u00e7\u00e3o de sistemas e higieniza\u00e7\u00e3o de dados comerciais apoiando fluxos de ERP e ado\u00e7\u00e3o do CRM nas equipes de vendas e opera\u00e7\u00f5es.',

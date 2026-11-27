@@ -24,14 +24,13 @@ export interface ProjectItem {
   title: string;
   kind: LocalizedText;
   role: LocalizedText;
-  period: LocalizedText;
+  period?: LocalizedText;
   location: LocalizedText;
   shortDescription: LocalizedText;
   techStack: string;
   tags: string[];
   image: string;
   gradient: string;
-  githubUrl: string;
   overview: LocalizedText;
   highlights: LocalizedList;
   architectureNotes: LocalizedList;

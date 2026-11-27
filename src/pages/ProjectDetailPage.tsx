@@ -36,7 +36,7 @@ export const ProjectDetailPage: React.FC = () => {
           <p className="hero-eyebrow">404</p>
           <h1 className="detail-title">{UI_COPY.detail.notFound[lang]}</h1>
           <Link to="/" className="detail-back-link">
-            {'\u2190'} {UI_COPY.detail.back[lang]}
+            {'←'} {UI_COPY.detail.back[lang]}
           </Link>
         </div>
       </main>
@@ -47,26 +47,21 @@ export const ProjectDetailPage: React.FC = () => {
     <main className="page-container detail-page">
       <div className="detail-top-bar">
         <Link to="/" className="detail-back-link">
-          {'\u2190'} {UI_COPY.detail.back[lang]}
+          {'←'} {UI_COPY.detail.back[lang]}
         </Link>
-
-        <a
-          href={project.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="detail-github-link"
-        >
-          <img src={icons.github} alt="" width={24} height={24} />
-          <span>{UI_COPY.detail.viewGithub[lang]}</span>
-        </a>
       </div>
 
       <section className="detail-hero">
         <p className="detail-meta">
-          {project.kind[lang]} {'\u00b7'} {project.period[lang]} {'\u00b7'} {project.location[lang]}
+          {project.kind[lang]} {'·'} {project.location[lang]}
         </p>
         <h1 className="detail-title">{project.title}</h1>
-        <p className="detail-role">{project.role[lang]}</p>
+        <div className="detail-role-row">
+          <p className="detail-role">{project.role[lang]}</p>
+          {project.period && (
+            <span className="detail-period">{project.period[lang]}</span>
+          )}
+        </div>
         <p className="detail-overview-lead">{project.overview[lang]}</p>
       </section>
 

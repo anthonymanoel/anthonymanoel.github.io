@@ -111,16 +111,6 @@ export const HomePage: React.FC = () => {
                   </h3>
 
                   <div className="project-card-icons">
-                    <a
-                      href={item.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="icon-link"
-                      aria-label={`${item.title} on GitHub`}
-                      title="GitHub"
-                    >
-                      <img src={icons.github} alt="" width={24} height={24} />
-                    </a>
                     <Link
                       to={`/project/${item.slug}`}
                       className="icon-link"
