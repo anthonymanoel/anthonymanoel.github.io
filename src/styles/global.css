@@ -1,0 +1,823 @@
+:root,
+[data-theme='dark'] {
+  --bg-page: #111111;
+  --bg-navbar: rgba(17, 17, 17, 0.86);
+  --text-primary: #ffffff;
+  --text-hero-body: #f0f0f0;
+  --text-muted: #c4c4c4;
+  --text-accent: #6cace4;
+  --border-btn: #c6c6c6;
+  --btn-hover-bg: rgba(255, 255, 255, 0.06);
+  --navbar-border: rgba(198, 198, 198, 0.1);
+  --logo-weight: 300;
+  --hero-gradient: linear-gradient(
+    88.61deg,
+    rgb(152, 69, 232) 1.72%,
+    rgb(51, 210, 255) 54.05%,
+    rgb(221, 87, 137) 99.78%
+  );
+}
+
+[data-theme='light'] {
+  --bg-page: #ffffff;
+  --bg-navbar: rgba(255, 255, 255, 0.88);
+  --text-primary: #1a1a1a;
+  --text-hero-body: #1a1a1a;
+  --text-muted: #1a1a1a;
+  --text-accent: #004e93;
+  --border-btn: #c6c6c6;
+  --btn-hover-bg: rgba(26, 26, 26, 0.045);
+  --navbar-border: rgba(26, 26, 26, 0.08);
+  --logo-weight: 200;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Static viewport lock — scroll movement is driven exclusively by Three.js */
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* App Shell */
+.app-viewport {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg-page);
+  transition: background-color 0.3s ease;
+}
+
+.three-canvas-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.three-canvas-layer canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.static-scroll-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.three-scroll-stage {
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  width: 100%;
+}
+
+/* Subtle right-edge scroll progress hairline */
+.scroll-progress-track {
+  position: fixed;
+  top: 123px;
+  right: 12px;
+  bottom: 24px;
+  width: 2px;
+  z-index: 20;
+  background: rgba(198, 198, 198, 0.14);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.scroll-progress-bar {
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  transform-origin: top center;
+  transform: scaleY(0.03);
+  background: linear-gradient(180deg, #9845e8 0%, #33d2ff 52%, #dd5789 100%);
+  opacity: 0.72;
+}
+
+/* Three.js reveal animation */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal][data-revealed='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Navbar (exact Figma 123px height, 1080px centered inner rail) */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 123px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-navbar);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+[data-scrolled] .navbar {
+  border-bottom-color: var(--navbar-border);
+}
+
+.navbar-inner {
+  width: 100%;
+  max-width: 1080px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-logo {
+  font-size: 24px;
+  font-weight: var(--logo-weight);
+  line-height: normal;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+  transition: opacity 0.2s ease;
+}
+
+.navbar-logo:hover {
+  opacity: 0.78;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.navbar-link {
+  font-size: 18px;
+  font-weight: 300;
+  line-height: normal;
+  color: var(--text-primary);
+  transition: opacity 0.2s ease;
+}
+
+.navbar-link:hover {
+  opacity: 0.72;
+}
+
+.theme-toggle-btn {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+  transform: rotate(15deg);
+  opacity: 0.8;
+}
+
+/* Page Container (exact Figma 1080px centered column on 1440px artboard) */
+.page-container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* Hero Section (y: 240px) */
+.hero-section {
+  padding-top: 240px;
+}
+
+.hero-eyebrow {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: normal;
+  color: var(--text-primary);
+}
+
+.hero-name {
+  margin-top: 18px;
+  font-family: 'GT Walsheim Pro', 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 96px;
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  background-image: var(--hero-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+}
+
+.hero-bio {
+  margin-top: 24px;
+  max-width: 1080px;
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 24px;
+  text-align: justify;
+  color: var(--text-hero-body);
+}
+
+.hero-cta {
+  margin-top: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 24px;
+  color: var(--text-primary);
+  transition: opacity 0.2s ease;
+}
+
+.hero-cta:hover {
+  opacity: 0.8;
+}
+
+.hero-cta-arrow {
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.hero-cta:hover .hero-cta-arrow {
+  transform: translateX(6px);
+}
+
+/* Shared Section Label */
+.section-label {
+  font-size: 18px;
+  font-weight: 300;
+  line-height: normal;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+/* Stacks Section (replacing Experience in exact Figma 2-col layout) */
+.stacks-section {
+  margin-top: 120px;
+  display: flex;
+  align-items: flex-start;
+  gap: 95px;
+}
+
+.stacks-label {
+  width: 108px;
+  flex-shrink: 0;
+}
+
+.stacks-list {
+  flex: 1;
+  min-width: 0;
+  max-width: 852px;
+  display: flex;
+  flex-direction: column;
+  gap: 54px;
+}
+
+.stack-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stack-item-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.stack-item-title {
+  font-size: 24px;
+  font-weight: 300;
+  line-height: normal;
+  color: var(--text-primary);
+}
+
+.stack-item-category {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 24px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.stack-item-subtitle {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 24px;
+  color: var(--text-accent);
+}
+
+.stack-item-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stack-item-line {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 24px;
+  color: var(--text-muted);
+}
+
+/* Section Divider (exact Figma 1080px hairline) */
+.section-divider {
+  margin: 108px 0 103px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.section-divider--footer {
+  margin: 103px 0;
+}
+
+.divider-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Featured Projects Section (exact Figma 2-col 511px grid, 57px col gap, 60px row gap) */
+.projects-section {
+  display: flex;
+  flex-direction: column;
+  gap: 51px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 57px;
+  row-gap: 60px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 31px;
+}
+
+.project-thumb-link {
+  display: block;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.project-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 511 / 338;
+  border-radius: 4px;
+  overflow: hidden;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-thumb-gradient {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+}
+
+.project-thumb-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-thumb-link:hover .project-thumb-img {
+  transform: scale(1.035);
+}
+
+.project-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.project-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.project-card-title {
+  font-size: 24px;
+  font-weight: 300;
+  line-height: normal;
+  color: var(--text-primary);
+}
+
+.project-card-title a:hover {
+  opacity: 0.8;
+}
+
+.project-card-icons {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.icon-link:hover {
+  transform: translateY(-2px);
+  opacity: 0.78;
+}
+
+.project-card-description {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 24px;
+  color: var(--text-muted);
+  max-width: 453px;
+}
+
+.project-card-stack {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 24px;
+  color: var(--text-accent);
+}
+
+/* Contact Footer (exact Figma 117px gap, 4x 210x49px bordered buttons) */
+.contact-section {
+  display: flex;
+  align-items: flex-start;
+  gap: 117px;
+  padding-bottom: 129px;
+}
+
+.contact-label {
+  width: 86px;
+  flex-shrink: 0;
+}
+
+.contact-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 210px);
+  gap: 12px;
+}
+
+.contact-btn {
+  height: 49px;
+  width: 210px;
+  border: 1px solid var(--border-btn);
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 24px;
+  color: var(--text-muted);
+  transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.contact-btn:hover {
+  background-color: var(--btn-hover-bg);
+  transform: translateY(-2px);
+}
+
+/* Project Detail Page (faithful to Figma visual language) */
+.detail-page {
+  padding-top: 168px;
+}
+
+.detail-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 48px;
+}
+
+.detail-back-link,
+.detail-github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--text-primary);
+  transition: opacity 0.2s ease;
+}
+
+.detail-back-link:hover,
+.detail-github-link:hover {
+  opacity: 0.72;
+}
+
+.detail-hero {
+  margin-bottom: 48px;
+}
+
+.detail-meta {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 24px;
+  color: var(--text-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.detail-title {
+  margin-top: 12px;
+  font-family: 'GT Walsheim Pro', 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 64px;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  background-image: var(--hero-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+}
+
+.detail-role {
+  margin-top: 12px;
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--text-primary);
+}
+
+.detail-overview-lead {
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 28px;
+  color: var(--text-hero-body);
+  max-width: 860px;
+}
+
+.detail-banner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1080 / 480;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 72px;
+}
+
+.detail-section {
+  display: flex;
+  align-items: flex-start;
+  gap: 95px;
+  margin-bottom: 56px;
+}
+
+.detail-section-label {
+  width: 140px;
+  flex-shrink: 0;
+}
+
+.detail-section-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.detail-bullet {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 26px;
+  color: var(--text-muted);
+}
+
+.detail-status-note {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--text-accent);
+}
+
+.detail-tags {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.detail-tag {
+  padding: 8px 16px;
+  border: 1px solid var(--border-btn);
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--text-muted);
+}
+
+.detail-next-row {
+  margin-top: 72px;
+  padding-top: 36px;
+  border-top: 1px solid var(--navbar-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.detail-next-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 24px;
+  font-weight: 300;
+  color: var(--text-primary);
+  transition: opacity 0.2s ease;
+}
+
+.detail-next-link:hover {
+  opacity: 0.78;
+}
+
+.detail-not-found {
+  padding: 120px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1180px) {
+  .navbar-inner,
+  .page-container {
+    padding-left: 36px;
+    padding-right: 36px;
+  }
+
+  .hero-name {
+    font-size: clamp(52px, 8vw, 96px);
+  }
+
+  .contact-section {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .contact-buttons {
+    width: 100%;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .contact-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    height: 92px;
+  }
+
+  .hero-section {
+    padding-top: 156px;
+  }
+
+  .stacks-section,
+  .detail-section {
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+    row-gap: 48px;
+  }
+
+  .contact-buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .detail-title {
+    font-size: clamp(38px, 8vw, 56px);
+  }
+}
+
+@media (max-width: 560px) {
+  .navbar-inner,
+  .page-container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .navbar-links {
+    gap: 18px;
+  }
+
+  .navbar-link {
+    font-size: 15px;
+  }
+
+  .stack-item-header {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .contact-buttons {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* EN | PT Header Language Toggle (active language highlighted in bold) */
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  line-height: normal;
+  color: var(--text-primary);
+}
+
+.lang-option {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--text-primary);
+  opacity: 0.52;
+  letter-spacing: 0.03em;
+  transition: opacity 0.2s ease, font-weight 0.2s ease;
+}
+
+.lang-option:hover {
+  opacity: 0.85;
+}
+
+.lang-option--active {
+  font-weight: 700;
+  opacity: 1;
+}
+
+.lang-sep {
+  opacity: 0.35;
+  font-weight: 300;
+  user-select: none;
+}
