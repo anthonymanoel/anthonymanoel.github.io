@@ -59,7 +59,7 @@ export const Navbar: React.FC = () => {
 
           <a
             className="navbar-link"
-            href={PROFILE.resumeUrl}
+            href={PROFILE.resumeUrl[lang]}
             target="_blank"
             rel="noopener noreferrer"
           >

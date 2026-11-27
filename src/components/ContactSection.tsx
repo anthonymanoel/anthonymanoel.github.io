@@ -33,7 +33,7 @@ export const ContactSection: React.FC = () => {
 
         <a
           className="contact-btn"
-          href={PROFILE.resumeUrl}
+          href={PROFILE.resumeUrl[lang]}
           target="_blank"
           rel="noopener noreferrer"
         >

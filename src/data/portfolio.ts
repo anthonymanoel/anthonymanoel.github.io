@@ -14,22 +14,25 @@ export const PROFILE = {
   name: 'Anthony Manoel',
   bio: {
     en: "I'm a Data Engineer based in Sorocaba, Brazil with 2+ years of experience building data pipelines in corporate environments (CNH Industrial, The Heineken Company, EM Engenharia). I enjoy creating scalable data platforms and software \u2014 from Spark SQL pipelines on Databricks unifying 130M+ rows and Medallion architectures designed from scratch to serverless AWS pipelines with S3, Glue Data Catalog, and Athena. Experienced extracting analytical models from ERP systems (SAP BW HANA) and collaborating with global teams in English.",
-    pt: 'Sou Engenheiro de Dados baseado em Sorocaba, Brasil, com mais de 2 anos de experi\u00eancia construindo pipelines de dados em ambientes corporativos (CNH Industrial, The Heineken Company, EM Engenharia). Gosto de projetar plataformas de dados e softwares escal\u00e1veis \u2014 desde pipelines Spark SQL no Databricks unificando mais de 130M de linhas e arquiteturas Medallion criadas do zero at\u00e9 pipelines serverless na AWS com S3, Glue Data Catalog e Athena. Experi\u00eancia na extra\u00e7\u00e3o de modelos anal\u00edticos de ERPs (SAP BW HANA) e atua\u00e7\u00e3o com times globais em ingl\u00eas.',
+    pt: 'Sou Engenheiro de Dados em Sorocaba, SP, com mais de 2 anos de experi\u00eancia na constru\u00e7\u00e3o de pipelines de dados em ambientes corporativos (CNH Industrial, The Heineken Company e EM Engenharia). Projeto plataformas de dados e softwares escal\u00e1veis \u2014 de pipelines Spark SQL no Databricks unificando mais de 130 milh\u00f5es de linhas e arquiteturas Medallion criadas do zero a pipelines serverless na AWS com S3, Glue Data Catalog e Athena. Tenho experi\u00eancia na extra\u00e7\u00e3o de modelos anal\u00edticos de ERPs (SAP BW HANA) e atua\u00e7\u00e3o com equipes globais em ingl\u00eas.',
   },
   ctaLabel: {
     en: 'Say hi',
-    pt: 'Diga oi',
+    pt: 'Diga ol\u00e1',
   },
   email: 'anthonymanoel12@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/anthonymanoel/',
   githubUrl: 'https://github.com/anthonymanoel',
-  resumeUrl: '/AnthonyManoel.pdf',
+  resumeUrl: {
+    en: '/AnthonyManoel.pdf',
+    pt: '/AnthonyManoel-PT.pdf',
+  },
 };
 
 export const UI_COPY = {
   nav: {
     projects: { en: 'Projects', pt: 'Projetos' },
-    resume: { en: 'Resume', pt: 'Resume' },
+    resume: { en: 'Resume', pt: 'Curr\u00edculo' },
     contact: { en: 'Contact', pt: 'Contato' },
     switchToLight: { en: 'Switch to light mode', pt: 'Alternar para tema claro' },
     switchToDark: { en: 'Switch to dark mode', pt: 'Alternar para tema escuro' },
@@ -42,7 +45,7 @@ export const UI_COPY = {
   contactButtons: {
     email: { en: 'Send an email', pt: 'Enviar e-mail' },
     linkedin: { en: 'LinkedIn', pt: 'LinkedIn' },
-    resume: { en: 'Resume', pt: 'Resume' },
+    resume: { en: 'Resume', pt: 'Curr\u00edculo' },
     github: { en: 'Github', pt: 'Github' },
   },
   detail: {
@@ -61,7 +64,7 @@ export const STACK_GROUPS: StackGroup[] = [
     id: 'data-engineering',
     title: {
       en: 'Data Engineering & Processing',
-      pt: 'Engenharia & Processamento de Dados',
+      pt: 'Engenharia e Processamento de Dados',
     },
     category: {
       en: 'Core Pipeline Stack',
@@ -83,11 +86,11 @@ export const STACK_GROUPS: StackGroup[] = [
     id: 'cloud-platforms',
     title: {
       en: 'Cloud & Data Platforms',
-      pt: 'Cloud & Plataformas de Dados',
+      pt: 'Cloud e Plataformas de Dados',
     },
     category: {
       en: 'Cloud & FinOps',
-      pt: 'Cloud & FinOps',
+      pt: 'Cloud e FinOps',
     },
     subtitle: 'AWS \u00b7 Databricks \u00b7 Azure',
     items: {
@@ -97,7 +100,7 @@ export const STACK_GROUPS: StackGroup[] = [
       ],
       pt: [
         'Stack AWS: Amazon S3, Athena, Glue Data Catalog, Lambda, SQS, EC2 Graviton, RDS PostgreSQL, CloudFront e SSM.',
-        'Databricks (Workflows/Jobs, Spark SQL, Genie AI) e fontes de dados corporativas Microsoft Azure.',
+        'Databricks (Workflows/Jobs, Spark SQL e Genie AI) e fontes de dados corporativas no Microsoft Azure.',
       ],
     },
   },
@@ -105,7 +108,7 @@ export const STACK_GROUPS: StackGroup[] = [
     id: 'bi-analytics',
     title: {
       en: 'BI, Analytics & Low-Code',
-      pt: 'BI, Analytics & Low-Code',
+      pt: 'BI, Analytics e Low-Code',
     },
     category: {
       en: 'Executive Reporting',
@@ -118,7 +121,7 @@ export const STACK_GROUPS: StackGroup[] = [
         'Power Apps and Power Automate approval workflows tightly integrated with executive Power BI reports.',
       ],
       pt: [
-        'Power BI (Dataflows, DAX, modelagem Star Schema) e dashboards QlikSense para lideran\u00e7a LATAM e global.',
+        'Power BI (Dataflows, DAX e modelagem Star Schema) e dashboards em QlikSense para lideran\u00e7as LATAM e globais.',
         'Fluxos de aprova\u00e7\u00e3o em Power Apps e Power Automate integrados diretamente a relat\u00f3rios executivos no Power BI.',
       ],
     },
@@ -127,7 +130,7 @@ export const STACK_GROUPS: StackGroup[] = [
     id: 'fullstack-ai',
     title: {
       en: 'Full-Stack & Applied AI',
-      pt: 'Full-Stack & IA Aplicada',
+      pt: 'Full-Stack e IA Aplicada',
     },
     category: {
       en: 'Product Architecture',
@@ -140,8 +143,8 @@ export const STACK_GROUPS: StackGroup[] = [
         'Python / FastAPI AI services (Whisper + LLM, Pydantic v2 structured outputs) and WhatsApp Business API agents.',
       ],
       pt: [
-        '.NET 8 (Clean Architecture, CQRS, EF Core), React, TypeScript, Capacitor (iOS/Android) e sincroniza\u00e7\u00e3o Offline-First (Dexie/IndexedDB).',
-        'Servi\u00e7os de IA em Python / FastAPI (Whisper + LLM, sa\u00eddas estruturadas com Pydantic v2) e agentes WhatsApp Business API.',
+        '.NET 8 (Clean Architecture, CQRS e EF Core), React, TypeScript, Capacitor (iOS/Android) e sincroniza\u00e7\u00e3o offline-first (Dexie/IndexedDB).',
+        'Servi\u00e7os de IA em Python/FastAPI (Whisper + LLM, sa\u00eddas estruturadas com Pydantic v2) e agentes com WhatsApp Business API.',
       ],
     },
   },
@@ -149,11 +152,11 @@ export const STACK_GROUPS: StackGroup[] = [
     id: 'enterprise-governance',
     title: {
       en: 'Enterprise Systems & Governance',
-      pt: 'Sistemas Corporativos & Governan\u00e7a',
+      pt: 'Sistemas Corporativos e Governan\u00e7a',
     },
     category: {
       en: 'Lineage & Quality',
-      pt: 'Linhagem & Qualidade',
+      pt: 'Linhagem e Qualidade',
     },
     subtitle: 'SAP BW HANA \u00b7 Bitrix24 \u00b7 Git / GitHub',
     items: {
@@ -163,7 +166,7 @@ export const STACK_GROUPS: StackGroup[] = [
       ],
       pt: [
         'Extra\u00e7\u00e3o anal\u00edtica do SAP BW HANA (Analysis for Office), Bitrix24 (CRM) e suporte operacional a ERPs.',
-        'Linhagem de dados, dicion\u00e1rio de metadados, valida\u00e7\u00e3o de qualidade, Docker Compose e versionamento Git/GitHub.',
+        'Linhagem de dados, dicion\u00e1rio de metadados, valida\u00e7\u00e3o de qualidade, Docker Compose e versionamento em Git/GitHub.',
       ],
     },
   },
@@ -173,15 +176,15 @@ export const FEATURED_ITEMS: ProjectItem[] = [
   {
     slug: 'themelion',
     title: 'Themelion',
-    kind: { en: 'Project · B2B SaaS + Mobile', pt: 'Projeto · SaaS B2B + Mobile' },
+    kind: { en: 'Project \u00b7 B2B SaaS + Mobile', pt: 'Projeto \u00b7 SaaS B2B + Mobile' },
     role: {
       en: 'Creator, Full-Stack Engineer & Architect',
-      pt: 'Criador, Engenheiro Full-Stack & Arquiteto',
+      pt: 'Criador, Engenheiro Full-Stack e Arquiteto',
     },
     location: { en: 'Remote', pt: 'Remoto' },
     shortDescription: {
       en: 'Multi-tenant B2B SaaS and offline-first mobile app for construction sites with AI audio daily reports and cost-optimized AWS infrastructure.',
-      pt: 'SaaS B2B multi-tenant e aplicativo mobile offline-first para obras com relat\u00f3rios di\u00e1rios por \u00e1udio com IA e stack AWS otimizada.',
+      pt: 'SaaS B2B multi-tenant e aplicativo mobile offline-first para obras, com relat\u00f3rios di\u00e1rios por \u00e1udio via IA e infraestrutura AWS otimizada.',
     },
     techStack: '.NET 8 - React/TS - PostgreSQL - AWS - FastAPI',
     tags: [
@@ -210,10 +213,10 @@ export const FEATURED_ITEMS: ProjectItem[] = [
         'Implemented offline-first sync (Dexie/IndexedDB, outbox pattern, idempotent delta sync) and a triple-layer immutability model (EF Core interceptor, PL/pgSQL triggers, S3 Object Lock) with SHA-256 hashing; automated tests with xUnit, pytest and Vitest.',
       ],
       pt: [
-        'Arquitetei uma plataforma multi-tenant (.NET 8, Clean Architecture, CQRS, EF Core, PostgreSQL 16; React/TypeScript + Capacitor para iOS/Android) com isolamento fail-closed por JWT claims, RBAC (5 perfis), Argon2id, rota\u00e7\u00e3o de refresh token e exclus\u00e3o LGPD.',
-        'Implantei uma stack AWS otimizada em custos (~US$35\u201347/m\u00eas) com EC2 Graviton + Docker Compose, RDS PostgreSQL, S3 privado (pre-signed URLs, Object Lock), Lambda + SQS + DLQ para ingest\u00e3o resiliente de webhooks, CloudFront, SSM e Budgets.',
-        'Desenvolvi um servi\u00e7o de IA em Python/FastAPI (Whisper + LLM, sa\u00eddas estruturadas Pydantic v2) transformando \u00e1udios de campo em RDOs estruturados em ~4 minutos, al\u00e9m de um agente WhatsApp Business (Meta Cloud API, validado via HMAC) com aprova\u00e7\u00e3o humana.',
-        'Implementei sincroniza\u00e7\u00e3o offline-first (Dexie/IndexedDB, outbox pattern, delta sync idempotente) e imutabilidade em tr\u00eas camadas (interceptor EF Core, triggers PL/pgSQL, S3 Object Lock) com hash SHA-256 e testes automatizados em xUnit, pytest e Vitest.',
+        'Arquitetei uma plataforma multi-tenant (.NET 8, Clean Architecture, CQRS, EF Core e PostgreSQL 16; React/TypeScript + Capacitor para iOS/Android) com isolamento fail-closed por JWT claims, RBAC (5 perfis), Argon2id, rota\u00e7\u00e3o de refresh tokens e exclus\u00e3o de conta conforme a LGPD.',
+        'Implantei uma infraestrutura AWS otimizada em custos (~US$ 35\u201347/m\u00eas) com EC2 Graviton + Docker Compose, RDS PostgreSQL, S3 privado (URLs pr\u00e9-assinadas e Object Lock), Lambda + SQS + DLQ para ingest\u00e3o resiliente de webhooks, CloudFront, SSM e Budgets.',
+        'Desenvolvi um servi\u00e7o de IA em Python/FastAPI (Whisper + LLM e sa\u00eddas estruturadas com Pydantic v2) que converte \u00e1udios de campo em relat\u00f3rios di\u00e1rios estruturados em ~4 minutos, al\u00e9m de um agente no WhatsApp Business (Meta Cloud API, validado por HMAC) com aprova\u00e7\u00e3o humana.',
+        'Implementei sincroniza\u00e7\u00e3o offline-first (Dexie/IndexedDB, outbox pattern e delta sync idempotente) e imutabilidade em tr\u00eas camadas (interceptor no EF Core, triggers PL/pgSQL e S3 Object Lock) com hash SHA-256, al\u00e9m de testes automatizados com xUnit, pytest e Vitest.',
       ],
     },
     architectureNotes: {
@@ -222,8 +225,8 @@ export const FEATURED_ITEMS: ProjectItem[] = [
         'Commercial web module and App Store / Google Play review in final stage.',
       ],
       pt: [
-        'Plataforma core, autentica\u00e7\u00e3o, app mobile, motor de IA e infraestrutura AWS j\u00e1 implementados.',
-        'M\u00f3dulo web comercial e publica\u00e7\u00e3o na App Store / Google Play em fase final.',
+        'Plataforma principal, autentica\u00e7\u00e3o, aplicativo mobile, motor de IA e infraestrutura AWS j\u00e1 implementados.',
+        'M\u00f3dulo web comercial e publica\u00e7\u00e3o na App Store e Google Play em fase final.',
       ],
     },
     statusNote: {
@@ -237,13 +240,13 @@ export const FEATURED_ITEMS: ProjectItem[] = [
     kind: { en: 'Experience', pt: 'Experi\u00eancia' },
     role: {
       en: 'Business Data Analyst & Data Engineer',
-      pt: 'Analista de Dados de Neg\u00f3cios & Engenheiro de Dados',
+      pt: 'Analista de Dados de Neg\u00f3cios e Engenheiro de Dados',
     },
     period: { en: 'Apr 2026 \u2013 Present', pt: 'Abr 2026 \u2013 Atual' },
     location: { en: 'Sorocaba, SP', pt: 'Sorocaba, SP' },
     shortDescription: {
       en: 'Designed a Medallion architecture from scratch and reverse-engineered undocumented rebate and commission processes into Star Schema models.',
-      pt: 'Desenho de arquitetura Medallion do zero e engenharia reversa de processos cr\u00edticos de rebates e comiss\u00f5es em modelos Star Schema.',
+      pt: 'Cria\u00e7\u00e3o de arquitetura Medallion do zero e engenharia reversa de processos cr\u00edticos de rebates e comiss\u00f5es em modelos Star Schema.',
     },
     techStack: 'Power BI Dataflows - Medallion - Star Schema - SQL',
     tags: [
@@ -259,7 +262,7 @@ export const FEATURED_ITEMS: ProjectItem[] = [
       'linear-gradient(146.51743099470949deg, rgb(161, 255, 139) 0%, rgb(63, 147, 255) 96.834%)',
     overview: {
       en: 'Greenfield data engineering and BI initiative establishing a governed analytical foundation for an operation that previously had no centralized data infrastructure.',
-      pt: 'Iniciativa greenfield de engenharia de dados e BI criando uma funda\u00e7\u00e3o anal\u00edtica governada e escal\u00e1vel para uma opera\u00e7\u00e3o sem infraestrutura pr\u00e9via de dados.',
+      pt: 'Projeto estruturado do zero em engenharia de dados e BI para estabelecer uma base anal\u00edtica governada e escal\u00e1vel em uma opera\u00e7\u00e3o que n\u00e3o possu\u00eda infraestrutura centralizada de dados.',
     },
     highlights: {
       en: [
@@ -268,7 +271,7 @@ export const FEATURED_ITEMS: ProjectItem[] = [
         'Tuned performance on financial and commercial datasets, cutting processing overhead by 30%+.',
       ],
       pt: [
-        'Desenhei do zero uma arquitetura Medallion (Power BI Dataflows) para uma opera\u00e7\u00e3o sem infraestrutura de dados, criando uma camada governada e eliminando silos.',
+        'Projetei do zero uma arquitetura Medallion (Power BI Dataflows) para uma opera\u00e7\u00e3o sem infraestrutura de dados, criando uma camada governada, escal\u00e1vel e livre de silos.',
         'Realizei engenharia reversa de processos cr\u00edticos n\u00e3o documentados (Rebates e Comiss\u00f5es) em modelos Star Schema com rastreabilidade ponta a ponta.',
         'Otimizei a performance de datasets financeiros e comerciais, reduzindo o custo de processamento em mais de 30%.',
       ],
@@ -279,8 +282,8 @@ export const FEATURED_ITEMS: ProjectItem[] = [
         'Traceable dimensional modeling simplified financial reconciliation and auditability.',
       ],
       pt: [
-        'Separa\u00e7\u00e3o Bronze / Silver / Gold padronizou ingest\u00e3o, regras de neg\u00f3cio e camada de consumo.',
-        'Modelagem dimensional rastre\u00e1vel simplificou concilia\u00e7\u00e3o financeira e auditoria.',
+        'A separa\u00e7\u00e3o em camadas Bronze, Silver e Gold padronizou a ingest\u00e3o, as regras de neg\u00f3cio e a camada de consumo.',
+        'A modelagem dimensional rastre\u00e1vel simplificou a concilia\u00e7\u00e3o financeira e a auditabilidade.',
       ],
     },
     statusNote: {
@@ -300,7 +303,7 @@ export const FEATURED_ITEMS: ProjectItem[] = [
     location: { en: 'S\u00e3o Paulo (Remote)', pt: 'S\u00e3o Paulo (Remoto)' },
     shortDescription: {
       en: 'SAP BW HANA analytical extraction for Sell-in/Sell-out executive BI, automated Dataflows (~30h/mo saved) and Power Platform approval workflows.',
-      pt: 'Extra\u00e7\u00e3o anal\u00edtica no SAP BW HANA para BI de Sell-in/Sell-out, Dataflows automatizados (~30h/m\u00eas economizadas) e fluxos na Power Platform.',
+      pt: 'Extra\u00e7\u00e3o anal\u00edtica do SAP BW HANA para BI de Sell-in/Sell-out, Dataflows automatizados (~30 h/m\u00eas economizadas) e fluxos na Power Platform.',
     },
     techStack: 'SAP BW HANA - Power BI - Power Apps - Power Automate',
     tags: [
@@ -316,7 +319,7 @@ export const FEATURED_ITEMS: ProjectItem[] = [
       'linear-gradient(146.51743099470949deg, rgb(105, 100, 222) 2.8811%, rgb(252, 166, 233) 100%)',
     overview: {
       en: 'Enterprise commercial analytics and workflow automation supporting Sales Directors with reliable Sell-in and Sell-out visibility backed by SAP BW HANA.',
-      pt: 'Analytics comercial corporativo e automa\u00e7\u00e3o de fluxos suportando Diretores de Vendas com visibilidade confi\u00e1vel de Sell-in e Sell-out a partir do SAP BW HANA.',
+      pt: 'Analytics comercial corporativo e automa\u00e7\u00e3o de fluxos para apoiar diretores de vendas com visibilidade confi\u00e1vel de Sell-in e Sell-out a partir do SAP BW HANA.',
     },
     highlights: {
       en: [
@@ -326,10 +329,10 @@ export const FEATURED_ITEMS: ProjectItem[] = [
         'Built a Power Apps + Power Automate approval workflow integrated directly with a Power BI report, supporting 50+ high-impact requests/month.',
       ],
       pt: [
-        'Extra\u00ed vis\u00f5es anal\u00edticas do SAP BW HANA (ERP) via Analysis for Office para alimentar a camada Power BI de Diretores Comerciais (Sell-in/Sell-out).',
-        'Substitu\u00ed planilhas manuais complexas por Power BI Dataflows automatizados, economizando ~30 horas/m\u00eas.',
-        'Documentei todo o ambiente (dicion\u00e1rio de metadados e linhagem de dados), reduzindo gargalos e acelerando o onboarding.',
-        'Constru\u00ed um fluxo de aprova\u00e7\u00e3o em Power Apps + Power Automate acoplado a um relat\u00f3rio Power BI, atendendo 50+ solicita\u00e7\u00f5es cr\u00edticas/m\u00eas.',
+        'Extra\u00ed vis\u00f5es anal\u00edticas do SAP BW HANA (ERP) via Analysis for Office para alimentar a camada de Power BI voltada a diretores comerciais (Sell-in e Sell-out).',
+        'Substitu\u00ed planilhas manuais complexas por Power BI Dataflows automatizados, economizando cerca de 30 horas por m\u00eas.',
+        'Documentei o ambiente anal\u00edtico (dicion\u00e1rio de metadados e linhagem de dados), reduzindo gargalos e acelerando o onboarding da equipe.',
+        'Constru\u00ed um fluxo de aprova\u00e7\u00e3o em Power Apps e Power Automate integrado a um relat\u00f3rio do Power BI, atendendo mais de 50 solicita\u00e7\u00f5es de alto impacto por m\u00eas.',
       ],
     },
     architectureNotes: {
@@ -338,8 +341,8 @@ export const FEATURED_ITEMS: ProjectItem[] = [
         'Metadata dictionary and lineage map improved governance across sales reporting.',
       ],
       pt: [
-        'Pipelines automatizados eliminaram horas de prepara\u00e7\u00e3o manual recorrente de planilhas.',
-        'Dicion\u00e1rio de metadados e mapa de linhagem elevaram a governan\u00e7a nos relat\u00f3rios comerciais.',
+        'Os pipelines de atualiza\u00e7\u00e3o automatizada eliminaram horas de prepara\u00e7\u00e3o manual recorrente de planilhas.',
+        'O dicion\u00e1rio de metadados e o mapa de linhagem elevaram a governan\u00e7a nos relat\u00f3rios comerciais.',
       ],
     },
     statusNote: {
@@ -359,7 +362,7 @@ export const FEATURED_ITEMS: ProjectItem[] = [
     location: { en: 'Sorocaba, SP (Hybrid)', pt: 'Sorocaba, SP (H\u00edbrido)' },
     shortDescription: {
       en: 'Large-scale Spark SQL pipeline on Databricks unifying 130M+ rows, LATAM executive dashboards and 100%-accurate Databricks Genie AI validation.',
-      pt: 'Pipeline Spark SQL em larga escala no Databricks unificando 130M+ linhas, dashboards LATAM/globais e valida\u00e7\u00e3o do Databricks Genie AI com 100% de acur\u00e1cia.',
+      pt: 'Pipeline Spark SQL em larga escala no Databricks unificando mais de 130M de linhas, dashboards LATAM/globais e valida\u00e7\u00e3o do Genie AI com 100% de acur\u00e1cia.',
     },
     techStack: 'Databricks - Spark SQL - Python - Azure - QlikSense - Power BI',
     tags: [
@@ -377,7 +380,7 @@ export const FEATURED_ITEMS: ProjectItem[] = [
       'linear-gradient(214.3328554006324deg, rgb(51, 210, 255) 5.7256%, rgb(61, 104, 222) 54.651%, rgb(152, 69, 232) 96.754%)',
     overview: {
       en: 'Corporate data engineering and regional BI delivery across LATAM and global leadership, scaling transactional validation with Spark SQL on Databricks.',
-      pt: 'Engenharia de dados corporativa e entregas de BI para lideran\u00e7a LATAM e global, escalando valida\u00e7\u00f5es transacionais com Spark SQL no Databricks.',
+      pt: 'Engenharia de dados corporativa e entregas de BI para lideran\u00e7as LATAM e globais, escalando valida\u00e7\u00f5es transacionais com Spark SQL no Databricks.',
     },
     highlights: {
       en: [
@@ -387,10 +390,10 @@ export const FEATURED_ITEMS: ProjectItem[] = [
         'Introduced Git/GitHub to the team to version SQL queries and Python scripts.',
       ],
       pt: [
-        'Constru\u00ed um pipeline em larga escala unificando 3 tabelas transacionais em uma TableView com Spark SQL no Databricks (Workflows/Jobs), processando 130M+ linhas e reduzindo uma valida\u00e7\u00e3o manual de uma semana para poucas horas.',
-        'Validei c\u00e1lculos e ingeri dados LATAM de Databricks, QlikSense e Azure, entregando dashboards Power BI para lideran\u00e7a regional e global.',
-        'Treinei e validei consultas do Databricks Genie AI contra regras de neg\u00f3cio documentadas, atingindo 100% de precis\u00e3o (~20 consultas/dia) e economizando ~5 horas/semana.',
-        'Introduzi Git/GitHub ao time para versionamento de queries SQL e scripts Python.',
+        'Constru\u00ed um pipeline em larga escala unificando 3 tabelas transacionais em uma TableView com Spark SQL no Databricks (Workflows/Jobs), processando mais de 130 milh\u00f5es de linhas e reduzindo uma valida\u00e7\u00e3o manual de uma semana para poucas horas.',
+        'Validei c\u00e1lculos e ingeri dados LATAM provenientes de Databricks, QlikSense e Azure, entregando dashboards em Power BI para lideran\u00e7as regionais e globais.',
+        'Treinei e validei consultas do Databricks Genie AI com base em regras de neg\u00f3cio documentadas, atingindo 100% de precis\u00e3o (~20 consultas/dia) e economizando cerca de 5 horas por semana.',
+        'Introduzi Git e GitHub na equipe para versionamento de consultas SQL e scripts Python.',
       ],
     },
     architectureNotes: {
@@ -399,8 +402,8 @@ export const FEATURED_ITEMS: ProjectItem[] = [
         'Version-controlled SQL and Python assets established collaborative engineering standards.',
       ],
       pt: [
-        'Consolida\u00e7\u00e3o de 130M+ registros transacionais orquestrada em Databricks Workflows.',
-        'Versionamento em Git/GitHub estabeleceu padr\u00f5es colaborativos para SQL e Python.',
+        'A consolida\u00e7\u00e3o de mais de 130 milh\u00f5es de registros transacionais passou a rodar sob Databricks Workflows agendados.',
+        'O versionamento em Git/GitHub estabeleceu padr\u00f5es colaborativos de engenharia para SQL e Python.',
       ],
     },
     statusNote: {
@@ -420,7 +423,7 @@ export const FEATURED_ITEMS: ProjectItem[] = [
     location: { en: 'Sorocaba, SP', pt: 'Sorocaba, SP' },
     shortDescription: {
       en: 'ERP help-desk operations, Bitrix24 CRM training, lead file cleansing/deduplication and internal operational automation.',
-      pt: 'Suporte de ERP, treinamento em Bitrix24 CRM, higieniza\u00e7\u00e3o e deduplica\u00e7\u00e3o de bases de leads e automa\u00e7\u00e3o de rotinas operacionais.',
+      pt: 'Suporte a ERP, treinamento em Bitrix24 CRM, higieniza\u00e7\u00e3o e deduplica\u00e7\u00e3o de bases de leads e automa\u00e7\u00e3o de rotinas internas.',
     },
     techStack: 'ERP Support - Bitrix24 CRM - Data Cleansing - Automation',
     tags: [
@@ -435,7 +438,7 @@ export const FEATURED_ITEMS: ProjectItem[] = [
       'linear-gradient(146.51743099470949deg, rgb(255, 172, 198) 2.8811%, rgb(182, 224, 245) 100%)',
     overview: {
       en: 'Systems administration and commercial data hygiene supporting ERP workflows and CRM adoption across sales and operations teams.',
-      pt: 'Administra\u00e7\u00e3o de sistemas e higieniza\u00e7\u00e3o de dados comerciais apoiando fluxos de ERP e ado\u00e7\u00e3o do CRM nas equipes de vendas e opera\u00e7\u00f5es.',
+      pt: 'Administra\u00e7\u00e3o de sistemas e higieniza\u00e7\u00e3o de dados comerciais para apoiar os fluxos de ERP e a ado\u00e7\u00e3o do CRM nas equipes de vendas e opera\u00e7\u00f5es.',
     },
     highlights: {
       en: [
@@ -444,9 +447,9 @@ export const FEATURED_ITEMS: ProjectItem[] = [
         'Automated repetitive operational routines to streamline team workflows.',
       ],
       pt: [
-        'Atuei no suporte de ERP e ministrei treinamentos de Bitrix24 (CRM) para usu\u00e1rios de neg\u00f3cio.',
-        'Realizei limpeza e deduplica\u00e7\u00e3o de bases comerciais de leads, elevando a qualidade dos dados no CRM.',
-        'Automatizei rotinas operacionais repetitivas para agilizar os fluxos internos.',
+        'Prestei suporte de help-desk ao ERP e ministrei treinamentos em Bitrix24 (CRM) para usu\u00e1rios de neg\u00f3cio.',
+        'Realizei a limpeza e a deduplica\u00e7\u00e3o de bases comerciais de leads, elevando a qualidade dos dados no CRM.',
+        'Automatizei rotinas operacionais repetitivas para agilizar os fluxos internos da equipe.',
       ],
     },
     architectureNotes: {
@@ -454,7 +457,7 @@ export const FEATURED_ITEMS: ProjectItem[] = [
         'Standardized lead ingestion templates reduced duplicate records across CRM funnels.',
       ],
       pt: [
-        'Padroniza\u00e7\u00e3o de planilhas de ingest\u00e3o reduziu duplicidades nos funis de CRM.',
+        'A padroniza\u00e7\u00e3o das planilhas de ingest\u00e3o reduziu registros duplicados nos funis do CRM.',
       ],
     },
     statusNote: {
