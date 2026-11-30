@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { getFigmaIcons } from '../assets/figmaIcons';
 import { ContactSection } from '../components/ContactSection';
+import { HeroNameAnimated } from '../components/HeroNameAnimated';
 import { useLanguage } from '../context/LanguageContext';
 import { useThreeScroll } from '../context/ScrollContext';
 import { useTheme } from '../context/ThemeContext';
@@ -33,7 +34,7 @@ export const HomePage: React.FC = () => {
       {/* Hero Section */}
       <section className="hero-section">
         <p className="hero-eyebrow">{PROFILE.eyebrow[lang]}</p>
-        <h1 className="hero-name">{PROFILE.name}</h1>
+        <HeroNameAnimated text={PROFILE.name} />
         <p className="hero-bio">{PROFILE.bio[lang]}</p>
         <button
           type="button"
