@@ -6,7 +6,10 @@
   "rewrites": [
     { "source": "/AnthonyManoel.pdf", "destination": "/AnthonyManoel.pdf" },
     { "source": "/AnthonyManoel-PT.pdf", "destination": "/AnthonyManoel-PT.pdf" },
-    { "source": "/((?!assets/|AnthonyManoel).*)", "destination": "/index.html" }
+    { "source": "/themelion", "destination": "/themelion/index.html" },
+    { "source": "/themelion/", "destination": "/themelion/index.html" },
+    { "source": "/themelion/((?!assets/).*)", "destination": "/themelion/index.html" },
+    { "source": "/((?!assets/|themelion/|AnthonyManoel).*)", "destination": "/index.html" }
   ],
   "headers": [
     {

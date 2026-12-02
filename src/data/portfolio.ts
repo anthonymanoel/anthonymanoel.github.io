@@ -176,6 +176,7 @@ export const FEATURED_ITEMS: ProjectItem[] = [
   {
     slug: 'themelion',
     title: 'Themelion',
+    liveUrl: '/themelion/',
     kind: { en: 'Project \u00b7 B2B SaaS + Mobile', pt: 'Projeto \u00b7 SaaS B2B + Mobile' },
     role: {
       en: 'Creator, Full-Stack Engineer & Architect',

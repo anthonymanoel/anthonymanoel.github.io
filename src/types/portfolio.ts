@@ -35,4 +35,5 @@ export interface ProjectItem {
   highlights: LocalizedList;
   architectureNotes: LocalizedList;
   statusNote?: LocalizedText;
+  liveUrl?: string;
 }

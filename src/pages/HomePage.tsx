@@ -108,7 +108,11 @@ export const HomePage: React.FC = () => {
               <div className="project-card-body">
                 <div className="project-card-header">
                   <h3 className="project-card-title">
-                    <Link to={`/project/${item.slug}`}>{item.title}</Link>
+                    {item.liveUrl ? (
+                      <a href={item.liveUrl}>{item.title}</a>
+                    ) : (
+                      <Link to={`/project/${item.slug}`}>{item.title}</Link>
+                    )}
                   </h3>
 
                   <div className="project-card-icons">
